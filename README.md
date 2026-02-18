@@ -597,3 +597,6 @@ For support and questions:
 ---
 
 **Built with ❤️ for pets and their future families**
+=======
+# Online-Pet-Adoption-and-Shelter-Management-Portal_Feb_Batch-8_2026
+>>>>>>> 34920c4fe3ff328e5675a0a8ad53f9b03539f9f6
