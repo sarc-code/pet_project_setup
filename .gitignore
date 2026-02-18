@@ -36,3 +36,7 @@ Thumbs.db
 venv/
 .venv/
 env/
+
+# Debug files
+ERROR_HISTORY.txt
+PROJECT_STRUCTURE.txt
