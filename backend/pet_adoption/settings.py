@@ -1,12 +1,31 @@
 from pathlib import Path
+from decouple import Csv, config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-change-me-in-production-but-make-it-longer-and-more-random-for-security'
 
-DEBUG = True
+def env_bool(name, default=False):
+    raw_value = config(name, default=str(default))
+    value = str(raw_value).strip().lower()
+    if value in {'1', 'true', 't', 'yes', 'y', 'on', 'debug', 'development', 'dev'}:
+        return True
+    if value in {'0', 'false', 'f', 'no', 'n', 'off', 'release', 'production', 'prod'}:
+        return False
+    return bool(default)
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', 'testserver']
+
+SECRET_KEY = config(
+    'SECRET_KEY',
+    default='django-insecure-change-me-in-production-but-make-it-longer-and-more-random-for-security',
+)
+
+DEBUG = env_bool('DEBUG', default=True)
+
+ALLOWED_HOSTS = config(
+    'ALLOWED_HOSTS',
+    default='localhost,127.0.0.1,0.0.0.0,testserver',
+    cast=Csv(),
+)
 
 DJANGO_APPS = [
     'django.contrib.admin',
@@ -71,11 +90,11 @@ WSGI_APPLICATION = 'pet_adoption.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'pet_adoption_db',
-        'USER': 'postgres',
-        'PASSWORD': 'root',
-        'HOST': 'localhost',
-        'PORT': '5432',
+        'NAME': config('DB_NAME', default='pet_adoption_db'),
+        'USER': config('DB_USER', default='postgres'),
+        'PASSWORD': config('DB_PASSWORD', default=''),
+        'HOST': config('DB_HOST', default='localhost'),
+        'PORT': config('DB_PORT', default='5432'),
     }
 }
 
@@ -154,12 +173,13 @@ SIMPLE_JWT = {
     'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=1),
 }
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-]
+CORS_ALLOWED_ORIGINS = config(
+    'CORS_ALLOWED_ORIGINS',
+    default='http://localhost:3000,http://127.0.0.1:3000',
+    cast=Csv(),
+)
 
-CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_CREDENTIALS = env_bool('CORS_ALLOW_CREDENTIALS', default=True)
 
 CORS_ALLOW_ALL_ORIGINS = DEBUG
 
