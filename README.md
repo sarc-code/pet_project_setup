@@ -2,6 +2,8 @@
 
 A modern, production-ready full-stack web application for pet adoption and shelter management, built with Django REST API and React.
 
+> Important: Use the Django (`backend/`) + React (`frontend/`) setup in the **Quick Start** section below. Some legacy Node/Express notes later in this file are deprecated.
+
 ## 🛠️ Tech Stack
 
 ### Backend
@@ -65,7 +67,7 @@ A modern, production-ready full-stack web application for pet adoption and shelt
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd pet-adoption-clean-version/backend
+   cd <repo-name>/backend
    ```
 
 2. **Create virtual environment**
@@ -82,14 +84,18 @@ A modern, production-ready full-stack web application for pet adoption and shelt
 4. **Configure environment variables**
    ```bash
    cp .env.example .env
-   # Edit .env with your database credentials
+   # On Windows (PowerShell), you can also run: Copy-Item .env.example .env
+   # Edit .env with your PostgreSQL credentials
    ```
 
 5. **Set up database**
    ```bash
    # Create PostgreSQL database
    createdb pet_adoption_db
-   
+
+   # IMPORTANT: Keep the database empty before migrations.
+   # Do NOT import postgres_schema.sql before running Django migrations.
+    
    # Run migrations
    python manage.py migrate
    ```
@@ -119,7 +125,8 @@ A modern, production-ready full-stack web application for pet adoption and shelt
 3. **Configure environment variables**
    ```bash
    cp .env.example .env
-   # Edit .env with your API URL
+   # Set API URL for the Django backend
+   # VITE_API_BASE_URL=http://127.0.0.1:5000/api
    ```
 
 4. **Start development server**
@@ -217,7 +224,7 @@ ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
 ### Frontend (.env)
 ```bash
 # API Configuration
-VITE_API_BASE_URL=http://localhost:5000/api
+VITE_API_BASE_URL=http://127.0.0.1:5000/api
 ```
 
 ## 📸 Screenshots
@@ -468,7 +475,7 @@ FRONTEND_URL=http://localhost:3000
 
 **Frontend (.env)**
 ```env
-VITE_API_BASE_URL=http://localhost:5000/api
+VITE_API_BASE_URL=http://127.0.0.1:5000/api
 ```
 
 4. **Database Setup**

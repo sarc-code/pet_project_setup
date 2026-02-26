@@ -66,9 +66,9 @@ src/
 
 ### Environment Setup
 
-Create a `.env` file in the `src` directory:
+Create a `.env` file in the `frontend` root directory (same level as `package.json`):
 ```
-VITE_API_BASE_URL=http://localhost:3000/api
+VITE_API_BASE_URL=http://127.0.0.1:5000/api
 ```
 
 ### Development
@@ -78,7 +78,7 @@ Start the development server:
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173`
+The application will be available at `http://localhost:3000` (configured in `vite.config.js`).
 
 ### Production Build
 
