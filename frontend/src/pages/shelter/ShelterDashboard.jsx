@@ -10,7 +10,7 @@ import {
   CheckCircle,
   XCircle,
   TrendingUp,
-  Pet
+  Dog
 } from 'lucide-react'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { petsAPI, adoptionAPI } from '../../services/api'
@@ -110,7 +110,7 @@ const ShelterDashboard = () => {
               View All Requests
             </Link>
             <Link to="/browse-pets" className="btn btn-secondary">
-              <Pet className="h-4 w-4 mr-2" />
+              <Dog className="h-4 w-4 mr-2" />
               Browse All Pets
             </Link>
           </div>
@@ -120,7 +120,7 @@ const ShelterDashboard = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="bg-white rounded-lg shadow p-6">
             <div className="flex items-center">
-              <Pet className="h-8 w-8 text-primary-600" />
+              <Dog className="h-8 w-8 text-primary-600" />
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Total Pets</p>
                 <p className="text-2xl font-bold text-gray-900">{stats.totalPets}</p>
@@ -168,7 +168,7 @@ const ShelterDashboard = () => {
             <div className="p-6">
               {pets.length === 0 ? (
                 <div className="text-center py-8">
-                  <Pet className="h-12 w-12 text-gray-300 mx-auto mb-3" />
+                  <Dog className="h-12 w-12 text-gray-300 mx-auto mb-3" />
                   <p className="text-gray-600 mb-4">No pets added yet</p>
                   <Link to="/shelter/add-pet" className="btn btn-primary">
                     Add Your First Pet
@@ -181,7 +181,7 @@ const ShelterDashboard = () => {
                       <div className="flex items-center space-x-3">
                         <div className="flex-shrink-0">
                           <div className="h-10 w-10 bg-primary-100 rounded-full flex items-center justify-center">
-                            <Pet className="h-5 w-5 text-primary-600" />
+                            <Dog className="h-5 w-5 text-primary-600" />
                           </div>
                         </div>
                         <div>
