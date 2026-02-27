@@ -3,7 +3,7 @@ from decouple import Csv, config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
+# this setting.py
 def env_bool(name, default=False):
     raw_value = config(name, default=str(default))
     value = str(raw_value).strip().lower()
