@@ -1,180 +1,207 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
-import { Search, Heart, Users, Shield, ArrowRight } from 'lucide-react'
-import PetCard from '../components/PetCard'
-import LoadingSpinner from '../components/LoadingSpinner'
-import { petsAPI } from '../services/api'
+import { Heart, Users, Shield } from 'lucide-react'
 
 const Home = () => {
-  const [featuredPets, setFeaturedPets] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [searchQuery, setSearchQuery] = useState('')
-
-  useEffect(() => {
-    const fetchFeaturedPets = async () => {
-      try {
-        const response = await petsAPI.getAll({ status: 'available', limit: 6 })
-        setFeaturedPets(response.data.pets || [])
-      } catch (error) {
-        console.error('Error fetching featured pets:', error)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchFeaturedPets()
-  }, [])
-
-  const handleSearch = (e) => {
-    e.preventDefault()
-    if (searchQuery.trim()) {
-      window.location.href = `/browse-pets?search=${encodeURIComponent(searchQuery)}`
-    }
-  }
-
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Find Your Perfect Companion
-            </h1>
-            <p className="text-xl md:text-2xl mb-8 text-primary-100">
-              Connect with loving pets waiting for their forever homes
-            </p>
-            
-            {/* Search Bar */}
-            <form onSubmit={handleSearch} className="max-w-2xl mx-auto">
-              <div className="flex bg-white rounded-lg shadow-lg overflow-hidden">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by species, breed, or location..."
-                  className="flex-1 px-6 py-4 text-gray-900 placeholder-gray-500 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="bg-primary-600 hover:bg-primary-700 px-6 py-4 flex items-center transition-colors"
-                >
-                  <Search className="h-5 w-5" />
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="bg-white p-8 rounded-lg shadow-md">
-              <Heart className="h-12 w-12 text-primary-600 mx-auto mb-4" />
-              <h3 className="text-3xl font-bold text-gray-900 mb-2">1,200+</h3>
-              <p className="text-gray-600">Pets Adopted</p>
-            </div>
-            <div className="bg-white p-8 rounded-lg shadow-md">
-              <Users className="h-12 w-12 text-primary-600 mx-auto mb-4" />
-              <h3 className="text-3xl font-bold text-gray-900 mb-2">50+</h3>
-              <p className="text-gray-600">Partner Shelters</p>
-            </div>
-            <div className="bg-white p-8 rounded-lg shadow-md">
-              <Shield className="h-12 w-12 text-primary-600 mx-auto mb-4" />
-              <h3 className="text-3xl font-bold text-gray-900 mb-2">100%</h3>
-              <p className="text-gray-600">Verified Shelters</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ================= HERO SECTION ================= */}
+      <section
+        className="relative min-h-[90vh] flex items-center justify-center text-white"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60"></div>
 
-      {/* Featured Pets Section */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Featured Pets</h2>
-            <p className="text-lg text-gray-600">Meet some of our adorable pets looking for loving homes</p>
-          </div>
+        <div className="relative z-10 max-w-6xl mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+            Find a Loving Home <br />
+            <span className="text-primary-400">For Every Paw</span>
+          </h1>
 
-          {loading ? (
-            <div className="flex justify-center">
-              <LoadingSpinner size="large" />
-            </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                {featuredPets.map((pet) => (
-                  <PetCard key={pet.id} pet={pet} />
-                ))}
-              </div>
+          <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+            Every pet deserves love, care, and a second chance.
+            Start your journey today and make a difference.
+          </p>
 
-              {featuredPets.length > 0 && (
-                <div className="text-center">
-                  <Link
-                    to="/browse-pets"
-                    className="btn btn-primary inline-flex items-center"
-                  >
-                    View All Pets
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      </section>
-
-      {/* How It Works Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">How It Works</h2>
-            <p className="text-lg text-gray-600">Simple steps to find your new best friend</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="bg-primary-100 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary-600">1</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Browse Pets</h3>
-              <p className="text-gray-600">Search through our database of available pets</p>
-            </div>
-            <div className="text-center">
-              <div className="bg-primary-100 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary-600">2</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Apply for Adoption</h3>
-              <p className="text-gray-600">Submit your adoption application for your chosen pet</p>
-            </div>
-            <div className="text-center">
-              <div className="bg-primary-100 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary-600">3</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Welcome Home</h3>
-              <p className="text-gray-600">Complete the process and bring your new friend home</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="bg-primary-600 text-white py-16">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-4">Ready to Adopt?</h2>
-          <p className="text-xl mb-8">Start your journey to finding the perfect companion today</p>
-          <div className="space-x-4">
-            <Link to="/browse-pets" className="btn bg-white text-primary-600 hover:bg-gray-100">
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link
+              to="/browse-pets"
+              className="px-8 py-4 bg-primary-600 hover:bg-primary-700 rounded-full font-semibold transition-all shadow-lg"
+            >
               Browse Pets
             </Link>
-            <Link to="/register" className="btn border-2 border-white text-white hover:bg-white hover:text-primary-600">
+
+            <Link
+              to="/register"
+              className="px-8 py-4 border-2 border-white hover:bg-white hover:text-primary-700 rounded-full font-semibold transition-all"
+            >
               Create Account
             </Link>
           </div>
         </div>
       </section>
+
+
+      {/* ================= STATS SECTION ================= */}
+      <section className="py-24 bg-gradient-to-r from-primary-50 to-white">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+            <div className="bg-white rounded-2xl shadow-lg p-10 text-center hover:scale-105 transition">
+              <Heart className="h-14 w-14 text-red-500 mx-auto mb-6" />
+              <h3 className="text-4xl font-bold text-gray-900">1,200+</h3>
+              <p className="text-lg text-gray-600 mt-2">Happy Pets Adopted</p>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-lg p-10 text-center hover:scale-105 transition">
+              <Users className="h-14 w-14 text-blue-500 mx-auto mb-6" />
+              <h3 className="text-4xl font-bold text-gray-900">50+</h3>
+              <p className="text-lg text-gray-600 mt-2">Trusted Partner Shelters</p>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-lg p-10 text-center hover:scale-105 transition">
+              <Shield className="h-14 w-14 text-green-500 mx-auto mb-6" />
+              <h3 className="text-4xl font-bold text-gray-900">100%</h3>
+              <p className="text-lg text-gray-600 mt-2">Verified & Safe Adoption</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      {/* ================= FEATURED PETS ================= */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4">
+
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Meet Our Adorable Friends 🐶🐱
+            </h2>
+            <p className="text-lg text-gray-600">
+              These lovely companions are waiting for a forever home
+            </p>
+          </div>
+
+          {/* Grid Start */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+            {/* Pet 1 */}
+            <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2">
+              <div className="relative">
+                <img
+                  src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80"
+                  alt="Bella"
+                  className="h-72 w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                <h3 className="absolute bottom-4 left-4 text-white text-2xl font-bold">
+                  Bella
+                </h3>
+              </div>
+              <div className="p-6 text-center">
+                <p className="text-gray-700 font-medium">Golden Retriever</p>
+                <p className="text-sm text-gray-500 mt-1">Age: 2 Years</p>
+              </div>
+            </div>
+
+            {/* Pet 2 */}
+            <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2">
+              <div className="relative">
+                <img
+                  src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=800&q=80"
+                  alt="Charlie"
+                  className="h-72 w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                <h3 className="absolute bottom-4 left-4 text-white text-2xl font-bold">
+                  Charlie
+                </h3>
+              </div>
+              <div className="p-6 text-center">
+                <p className="text-gray-700 font-medium">Persian Cat</p>
+                <p className="text-sm text-gray-500 mt-1">Age: 1 Year</p>
+              </div>
+            </div>
+
+            {/* Pet 3 */}
+            <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2">
+              <div className="relative">
+                <img
+                  src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=80"
+                  alt="Coco"
+                  className="h-72 w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                <h3 className="absolute bottom-4 left-4 text-white text-2xl font-bold">
+                  Coco
+                </h3>
+              </div>
+              <div className="p-6 text-center">
+                <p className="text-gray-700 font-medium">Holland Lop Rabbit</p>
+                <p className="text-sm text-gray-500 mt-1">Age: 1.5 Years</p>
+              </div>
+            </div>
+
+          </div> {/* ✅ Grid properly closed */}
+
+          {/* Button Outside Grid */}
+          <div className="text-center mt-14">
+            <Link
+              to="/browse-pets"
+              className="px-8 py-4 bg-primary-600 text-white rounded-full hover:bg-primary-700 transition"
+            >
+              View More Pets
+            </Link>
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* ================= HOW IT WORKS ================= */}
+      <section className="py-24 bg-gradient-to-b from-white to-primary-50">
+        <div className="max-w-7xl mx-auto px-4">
+
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Find Your New Best Friend in 3 Simple Steps 🐾
+            </h2>
+            <p className="text-lg text-gray-600">
+              A smooth and safe adoption journey designed with love
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+            <div className="bg-white rounded-2xl p-10 shadow-lg text-center">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 text-2xl font-bold">1</div>
+              <h3 className="text-2xl font-semibold mb-3">Browse Pets</h3>
+              <p className="text-gray-600">Explore adorable pets by breed, age, and location.</p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-10 shadow-lg text-center">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-2xl font-bold">2</div>
+              <h3 className="text-2xl font-semibold mb-3">Apply for Adoption</h3>
+              <p className="text-gray-600">Submit your application and connect with shelters.</p>
+            </div>
+
+            <div className="bg-white rounded-2xl p-10 shadow-lg text-center">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-2xl font-bold">3</div>
+              <h3 className="text-2xl font-semibold mb-3">Welcome Home</h3>
+              <p className="text-gray-600">Complete the process and bring your new friend home.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
     </div>
   )
 }
